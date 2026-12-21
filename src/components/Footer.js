@@ -7,8 +7,8 @@ const Footer = () => {
   return (
     <div className="footer">
       <div>Copyright &copy; PHCPA 2026{now.year > 2026 ? `-{now.year}` : ''}.  All rights reserved.</div>
-      <div><Link to="privacy">Privacy Policy</Link></div>
-      <div><Link to="terms">Terms of Use</Link></div>
+      <div><Link to="/privacy">Privacy Policy</Link></div>
+      <div><Link to="/terms">Terms of Use</Link></div>
     </div>
   );
 }
