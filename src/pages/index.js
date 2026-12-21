@@ -1,4 +1,5 @@
 import * as React from "react"
+import Footer from "../components/Footer"
 
 const IndexPage = () => {
   return (
@@ -11,7 +12,7 @@ const IndexPage = () => {
       <div>About Us</div>
       <div>Wanna Help?</div>
       <div>Find out more...</div>
-      <div>Footer</div>
+      <Footer />
     </main>
   )
 }
