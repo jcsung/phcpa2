@@ -1,11 +1,13 @@
 import * as React from "react"
 import Footer from "../components/Footer"
+import Header from "../components/Header"
+import Nav from "../components/Nav"
 
 const IndexPage = () => {
   return (
     <main>
-      <div>Header</div>
-      <nav>Navigation</nav>
+      <Header />
+      <Nav />
       <div>Latest Updates</div>
       <div>Upcoming Events</div>
       <div>CTA Area</div>
