@@ -7,6 +7,7 @@ import News from "../components/News"
 import Upcoming from "../components/Upcoming"
 import About from "../components/About"
 import WannaHelp from "../components/WannaHelp"
+import FindOutMore from "../components/FindOutMore"
 
 const IndexPage = () => {
   return (
@@ -18,7 +19,7 @@ const IndexPage = () => {
       <Cta />
       <About />
       <WannaHelp />
-      <div>Find out more...</div>
+      <FindOutMore />
       <Footer />
     </main>
   )
