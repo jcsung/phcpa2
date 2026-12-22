@@ -8,6 +8,7 @@ import Upcoming from "../components/Upcoming"
 import About from "../components/About"
 import WannaHelp from "../components/WannaHelp"
 import FindOutMore from "../components/FindOutMore"
+import WebsiteMetadata from "../components/WebsiteMetadata"
 
 const IndexPage = () => {
   return (
@@ -27,4 +28,4 @@ const IndexPage = () => {
 
 export default IndexPage
 
-export const Head = () => <title>Hello World</title>
+export const Head = () => <WebsiteMetadata />
