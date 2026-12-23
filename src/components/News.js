@@ -5,23 +5,37 @@ import DatedList from "./DatedList";
 const News = () => {
   const raw = useStaticQuery(graphql`
     query {
-      allMdx (sort: { frontmatter: { date: DESC } }) {
-        nodes {
-          frontmatter {
-            date(formatString: "MM/D/YYYY")
-            title
+      allFile(
+        filter: {
+          sourceInstanceName: { eq: "news" }
+          extension: { eq: "mdx" }
+        },
+        sort: {
+          childMdx: {
+            frontmatter: {
+              date: DESC
+            }
           }
-          body
+        }
+      ) {
+        nodes {
+          childMdx {
+            frontmatter {
+              date(formatString: "MM/D/YYYY")
+              title
+            }
+            body
+          }
         }
       }
     }
   `);
-  const data = raw.allMdx.nodes.map(
+  const data = raw.allFile.nodes.map(
     node => {
       return {
-        date: node.frontmatter.date,
-        url: node.body,
-        value: node.frontmatter.title,
+        date: node.childMdx.frontmatter.date,
+        url: node.childMdx.body,
+        value: node.childMdx.frontmatter.title,
       }
     }
   );
