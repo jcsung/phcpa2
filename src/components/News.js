@@ -28,6 +28,7 @@ const News = () => {
   return (
     <DatedList 
       data={data}
+      emptyMessage="No updates at this time"
       parentClass="latest-updates"
       listIemClass="update-item"
       anchorName="latest-updates"
