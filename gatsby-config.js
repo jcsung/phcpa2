@@ -6,5 +6,14 @@ module.exports = {
     title: `phcpa2`,
     siteUrl: `https://www.yourdomain.tld`,
   },
-  plugins: [],
+  plugins: [
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: `news`,
+        path: `${__dirname}/data/news`,
+      }
+    },
+    "gatsby-plugin-mdx"
+  ],
 }
