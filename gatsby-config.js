@@ -14,6 +14,13 @@ module.exports = {
         path: `${__dirname}/data/news`,
       }
     },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: `upcoming`,
+        path: `${__dirname}/data/upcoming`,
+      }
+    },
     "gatsby-plugin-mdx"
   ],
 }
