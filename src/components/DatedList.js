@@ -1,12 +1,12 @@
 import * as React from "react";
 
 const DatedList = ( { data, emptyMessage, parentClass, listItemClass, anchorName, header } ) => {
-  const emptyClass = data && data.length ? 'empty-on' : 'empty-off';
+  const emptyClass = data && data.length ? 'off' : 'on';
   return (
     <div className={parentClass}>
       <h1><a id={anchorName}>{header}</a></h1>
       <ul>
-        <li className={emptyClass}>{emptyMessage}</li>
+        <li className={`empty ${emptyClass}`}>{emptyMessage}</li>
         {data.map(
           item => (
             <li className={listItemClass}>
