@@ -1,8 +1,9 @@
 import * as React from "react";
 import { graphql, useStaticQuery } from 'gatsby';
+import DatedList from "./DatedList";
 
 const News = () => {
-  const data = useStaticQuery(graphql`
+  const raw = useStaticQuery(graphql`
     query {
       allMdx (sort: { frontmatter: { date: DESC } }) {
         nodes {
@@ -15,20 +16,23 @@ const News = () => {
       }
     }
   `);
+  const data = raw.allMdx.nodes.map(
+    node => {
+      return {
+        date: node.frontmatter.date,
+        url: node.body,
+        value: node.frontmatter.title,
+      }
+    }
+  );
   return (
-    <div className="latest-updates">
-      <h1><a id="latest-updates">Latest Update</a></h1>
-      <ul>
-        {data.allMdx.nodes.map(
-          node => (
-            <li className="update-item">
-              <span className="date">{node.frontmatter.date}:</span>
-              <a className="link" href={node.body} rel="noreferrer" target="_blank">{node.frontmatter.title}</a>
-            </li>
-          )
-        )}
-      </ul>
-    </div>
+    <DatedList 
+      data={data}
+      parentClass="latest-updates"
+      listIemClass="update-item"
+      anchorName="latest-updates"
+      header="Latest Update"
+    />
   );
 }
 
